@@ -20,6 +20,8 @@
   ],
   "scripts": {
     "test": "node --test test/*.test.mjs",
+    "test:demo": "npm run build:demo && node test/demo.browser.mjs",
+    "build:demo": "node examples/build-demo.mjs",
     "demo": "node examples/serve.mjs",
     "setup:pose": "node examples/setup-pose.mjs",
     "demo:pose": "npm run setup:pose && npm run demo"
@@ -52,5 +54,9 @@
     "fashion-tech",
     "virtual-try-on",
     "pose-estimation"
-  ]
+  ],
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright-core": "1.58.2"
+  }
 }

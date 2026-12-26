@@ -1,14 +1,25 @@
 # Garment Cut
 
+[Try the live demo](https://garment-cut.vercel.app/) · [Install](#install) · [API and pose coordinates](docs/API.md) · [Limitations](#choosing-photos) · [MIT license](LICENSE)
+
 **JavaScript garment segmentation and 2D virtual try-on.** Start with one flat-lay clothing photo. Get a transparent cutout, a front texture, sleeve panels and fabric colors. With a second photo and a few joint positions, you can preview a top on a person.
 
 The core runs on RGBA pixels in a browser, a Web Worker or Node.js. It ships as an ES module with TypeScript definitions and zero runtime dependencies. No account, upload or trained model is required.
 
-[Run the demo](#run-the-demo) · [Install](#install) · [API and pose coordinates](docs/API.md) · [Limitations](#choosing-photos) · [MIT license](LICENSE)
-
 ![A red varsity jacket, its transparent cutout, and the separate front and sleeve textures returned by Garment Cut](docs/images/extraction.png)
 
 ## Run the demo
+
+[Open Garment Cut](https://garment-cut.vercel.app/) on your phone or desktop. No installation or sign-in is required. Try the three sample images or choose your own photos, then save the results as PNGs. Photos stay in your browser.
+
+- **Extract** lets you compare the input, cutout and fabric panels. Choose your own image or switch from the jacket to the [sample dress](docs/images/dress.png). Select a type to override the outline estimate or to analyze a bag, a shoe or headwear.
+- **Try on** places the jacket on the sample portrait. Choose a different top or portrait, then select **Adjust fit**. Drag the points or move them with the arrow keys. **Save PNG** exports the result without the guides.
+
+![A jacket and a front-facing portrait beside the 2D try-on rendered from the actual jacket pixels](docs/images/try-on.png)
+
+The input photos were generated for this demo. These screenshots show the running app. The cutouts, clothing panels and fitted jacket come from the JavaScript library.
+
+### Run from source
 
 With Git and Node.js 18.12 or newer, run the following commands.
 
@@ -18,18 +29,24 @@ cd garment-cut
 npm run demo
 ```
 
-Open [localhost on port 4173](http://127.0.0.1:4173/). The sample photos are included. No package installation is needed.
+Open [localhost on port 4173](http://127.0.0.1:4173/). No package installation is needed.
 
-- **Extract** lets you compare the input, cutout and fabric panels. Choose your own image or switch from the jacket to the [sample dress](docs/images/dress.png). Select a type to override the outline estimate or to analyze a bag, a shoe or headwear.
-- **Try on** places the jacket on the sample portrait. Choose a different top or portrait, then select **Adjust fit**. Drag the points or move them with the arrow keys. **Save PNG** exports the result without the guides.
+### Build a standalone demo
 
-![A jacket and a front-facing portrait beside the 2D try-on rendered from the actual jacket pixels](docs/images/try-on.png)
+To share the demo as one file, run these commands in the cloned repository.
 
-The input photos were generated for this demo. These screenshots show the running app. The cutouts, clothing panels and fitted jacket come from the JavaScript library.
+```sh
+npm ci
+npm run build:demo
+```
+
+Open `dist/index.html` directly, send a copy, or serve it unchanged on a static host at any path. The file includes the library, styles, sample images and MIT license. It uses manual joint placement for new portraits and makes no network requests after loading. The optional automatic detector is available when running from source.
+
+With Google Chrome installed, run `npm run test:demo` to rebuild the file and check extraction, manual fitting and PNG downloads offline at a mobile viewport size.
 
 ### Optional automatic pose detection
 
-For a new portrait, the default demo starts with adjustable points. To estimate the joints automatically, stop the demo and run `npm run demo:pose`. This downloads a pinned [MediaPipe Pose Landmarker](https://ai.google.dev/edge/mediapipe/solutions/vision/pose_landmarker/web_js) runtime and Lite model to `.pose/`. The [setup script](examples/setup-pose.mjs) verifies each downloaded file before use.
+The live demo uses adjustable points for new portraits. To estimate joints automatically, run `npm run demo:pose` in the cloned repository. Stop the local server first if it is running. This downloads a pinned [MediaPipe Pose Landmarker](https://ai.google.dev/edge/mediapipe/solutions/vision/pose_landmarker/web_js) runtime and Lite model to `.pose/`. The [setup script](examples/setup-pose.mjs) verifies each downloaded file before use.
 
 The model runs locally in the browser. If detection fails, you can still place the points yourself. The optional detector is separate from the library and is never used to segment the garment. The demo serves files on loopback and reads chosen photos in the browser.
 

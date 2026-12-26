@@ -1,8 +1,7 @@
-import { analyzeAccessory, analyzeGarment, tryOnTop } from '/src/index.js';
-import { detectPose } from '/examples/pose.js';
+import { analyzeAccessory, analyzeGarment, tryOnTop } from '../src/index.js';
+import { detectPose } from './pose.js';
 
 const get = (id) => document.getElementById(id);
-const samplePath = '/examples/images/';
 const garmentSize = 700;
 const portraitSize = 1200;
 const accessoryTypes = new Set(['bag', 'shoes', 'headwear']);
@@ -130,7 +129,10 @@ async function readPixels(url, maxSide) {
 
 function readSample(key, maxSide) {
   if (!samples.has(key)) {
-    const loading = readPixels(samplePath + key + '.jpg', maxSide).catch(() => {
+    const url = import.meta.standalone
+      ? import.meta.embeddedSamples[key]
+      : '/examples/images/' + key + '.jpg';
+    const loading = readPixels(url, maxSide).catch(() => {
       samples.delete(key);
       throw new Error('The sample image could not be loaded.');
     });
@@ -335,14 +337,15 @@ function choosePortrait(file) {
     setEditing(false);
     setPose(modelPose(pixels), file ? 'Manual points' : 'Sample model');
     if (!file) return;
-    fitting.poseLabel = 'Detecting pose…';
-    content(get('poseStatus'), fitting.poseLabel);
-
-    const pose = await autoPose(pixels, current);
-    if (!current() || editRevision !== fitting.editRevision) return;
-    if (pose) {
-      setPose(pose, 'Pose detected in your browser');
-      return;
+    if (!import.meta.standalone) {
+      fitting.poseLabel = 'Detecting pose…';
+      content(get('poseStatus'), fitting.poseLabel);
+      const pose = await autoPose(pixels, current);
+      if (!current() || editRevision !== fitting.editRevision) return;
+      if (pose) {
+        setPose(pose, 'Pose detected in your browser');
+        return;
+      }
     }
     setPose(modelPose(pixels), 'Place the points on your shoulders, elbows, wrists, and hips');
     setEditing(true);

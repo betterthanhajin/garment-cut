@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Garment Cut · Flat-lay extraction and 2D try-on</title>
+  <meta name="description" content="Cut out clothing photos, extract fabric panels, and try a top on a portrait. Image processing runs in your browser.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/examples/style.css">
+  <script type="module" src="/examples/demo.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <h1 class="brand">
+        <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M3 11V3h8m14 0h8v8M3 25v8h8m22-8v8h-8"/><path d="M14 9c1 5 7 5 8 0l8 6-4 5-3-2v10H13V18l-3 2-4-5z"/></svg>
+        Garment Cut
+      </h1>
+      <nav class="mode-picker" aria-label="Examples">
+        <button id="cutTab" type="button" aria-controls="extraction" aria-pressed="true">Extract</button>
+        <button id="tryTab" type="button" aria-controls="fitting" aria-pressed="false">Try on</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="extraction" aria-labelledby="extractionTitle">
+      <h2 id="extractionTitle">Flat-lay extraction</h2>
+      <div class="toolbar">
+        <div class="group" role="group" aria-label="Garment image">
+          <button id="jacket" type="button" aria-pressed="true">Jacket</button>
+          <button id="dress" type="button" aria-pressed="false">Dress</button>
+          <button id="pick" type="button" class="primary">Choose image</button>
+        </div>
+        <label class="group kind-picker" for="kind">Type
+          <select id="kind">
+            <option value="auto">Auto</option>
+            <option value="top">Top</option>
+            <option value="dress">Dress</option>
+            <option value="skirt">Skirt</option>
+            <option value="bag">Bag</option>
+            <option value="shoes">Shoe</option>
+            <option value="headwear">Headwear</option>
+          </select>
+        </label>
+        <div class="group palette" id="colors" role="group" aria-label="Sampled fabric colors" hidden></div>
+      </div>
+
+      <div class="figures">
+        <figure id="sourceFigure">
+          <figcaption>Flat lay</figcaption>
+          <div class="stage input"><canvas id="source" role="img" aria-label="Input garment"></canvas></div>
+          <div class="caption"><span class="truncate" id="sourceName"></span><span class="dimensions" id="sourceSize"></span></div>
+        </figure>
+        <figure id="cutFigure">
+          <figcaption>Cutout</figcaption>
+          <div class="stage grid"><canvas id="cutout" role="img" aria-label="Foreground on a transparency grid"></canvas></div>
+          <div class="caption"><span id="category"></span><button type="button" class="text" id="saveCut" disabled>Save PNG</button></div>
+        </figure>
+        <figure>
+          <figcaption>Fabric panels</figcaption>
+          <div id="panels" class="stage texture" role="group" aria-label="Fitted front and sleeve textures"></div>
+          <div class="caption"><span id="panelNames"></span><button type="button" class="text" id="saveFront" disabled>Save front</button></div>
+        </figure>
+      </div>
+    </section>
+
+    <section id="fitting" aria-labelledby="fittingTitle" hidden>
+      <h2 id="fittingTitle">Virtual try-on</h2>
+      <div class="toolbar fit-toolbar">
+        <div id="poseStatus" role="status">Loading model…</div>
+        <button id="resetFit" type="button" hidden>Reset points</button>
+        <span id="topOrigin" role="status" hidden>Using the sample jacket for try-on.</span>
+        <span class="note">2D preview for tops only. Actual fit may vary.</span>
+      </div>
+      <div class="group mobile-pickers" role="group" aria-label="Try-on images">
+        <button type="button" id="pickTopMobile">Choose top</button>
+        <button type="button" id="pickPersonMobile">Choose portrait</button>
+      </div>
+
+      <div class="figures">
+        <figure id="topFigure">
+          <figcaption>Top</figcaption>
+          <div class="stage grid"><canvas id="top" role="img" aria-label="Top to try on"></canvas></div>
+          <div class="caption"><button type="button" class="text" id="pickTop">Choose top</button><button type="button" class="text" id="resetTop">Use jacket</button></div>
+        </figure>
+        <figure id="modelFigure">
+          <figcaption>Portrait</figcaption>
+          <div class="stage portrait"><canvas id="person" role="img" aria-label="Portrait before fitting"></canvas></div>
+          <div class="caption"><button type="button" class="text" id="pickPerson">Choose portrait</button><button type="button" class="text" id="resetPerson">Use model</button></div>
+        </figure>
+        <figure id="resultFigure">
+          <figcaption>Try-on preview</figcaption>
+          <div class="stage portrait">
+            <div id="frame">
+              <canvas id="output" role="img" aria-label="Try-on preview"></canvas>
+              <svg id="overlay" aria-label="Adjust joint positions" aria-describedby="fitHelp" role="group" hidden></svg>
+            </div>
+          </div>
+          <div class="caption"><button type="button" class="text" id="edit" aria-controls="overlay" aria-pressed="false" disabled>Adjust fit</button><button type="button" class="text" id="saveFit" disabled>Save PNG</button></div>
+        </figure>
+      </div>
+      <p id="fitHelp" class="hint" hidden>Drag the points or focus one and use the arrow keys. Hold Shift for larger steps.</p>
+    </section>
+
+    <input id="garmentFile" type="file" accept="image/jpeg,image/png,image/webp,image/avif" hidden>
+    <input id="personFile" type="file" accept="image/jpeg,image/png,image/webp,image/avif" hidden>
+    <p id="message" class="hint" role="status" hidden></p>
+  </main>
+
+  <footer>
+    <span>Photos stay in your browser.</span>
+    <span id="tip">Use one garment on a plain background.</span>
+  </footer>
+</body>
+</html>

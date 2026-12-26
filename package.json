@@ -1,0 +1,56 @@
+{
+  "name": "garment-cut",
+  "version": "0.1.0",
+  "description": "JavaScript garment segmentation and 2D virtual try-on. Extract cutouts and textures from flat-lay clothing photos in browsers, workers and Node.js.",
+  "license": "MIT",
+  "author": "betterthanhajin",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.js",
+      "default": "./src/index.js"
+    }
+  },
+  "files": [
+    "src"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "demo": "node examples/serve.mjs",
+    "setup:pose": "node examples/setup-pose.mjs",
+    "demo:pose": "npm run setup:pose && npm run demo"
+  },
+  "engines": {
+    "node": ">=18.12"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/betterthanhajin/garment-cut.git"
+  },
+  "homepage": "https://github.com/betterthanhajin/garment-cut#readme",
+  "bugs": {
+    "url": "https://github.com/betterthanhajin/garment-cut/issues"
+  },
+  "keywords": [
+    "garment-segmentation",
+    "clothing",
+    "flat-lay",
+    "image-segmentation",
+    "background-removal",
+    "texture-extraction",
+    "computer-vision",
+    "image-processing",
+    "canvas",
+    "imagedata",
+    "rgba",
+    "javascript",
+    "typescript",
+    "fashion-tech",
+    "virtual-try-on",
+    "pose-estimation"
+  ]
+}

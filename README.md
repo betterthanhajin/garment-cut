@@ -2,9 +2,9 @@
 
 [Try the live demo](https://garment-cut.vercel.app/) · [Install](#install) · [API and pose coordinates](docs/API.md) · [Limitations](#choosing-photos) · [MIT license](LICENSE)
 
-**JavaScript garment segmentation and 2D virtual try-on.** Start with one flat-lay clothing photo. Get a transparent cutout, a front texture, sleeve panels and fabric colors. With a second photo and a few joint positions, you can preview a top on a person.
+Cut a garment out of a flat-lay photo with JavaScript. Use the transparent PNG on its own, or place a top on a front-facing portrait. For a quick preview, open the demo and select **Try on**. The jacket and portrait are already loaded.
 
-The core runs on RGBA pixels in a browser, a Web Worker or Node.js. It ships as an ES module with TypeScript definitions and zero runtime dependencies. No account, upload or trained model is required.
+The library works with RGBA pixels in a browser, a Web Worker or Node.js. It ships as an ES module with TypeScript definitions and zero runtime dependencies. The live demo processes photos in the browser without uploading them.
 
 ![A red varsity jacket, its transparent cutout, and the separate front and sleeve textures returned by Garment Cut](docs/images/extraction.png)
 
@@ -90,6 +90,8 @@ The [API guide](docs/API.md) includes a working pose for the sample portrait and
 | `tryOnTop` | A portrait, an analyzed top and joint coordinates | A new RGBA image at the portrait's resolution |
 
 ## How it works
+
+A pale shirt on a white surface can disappear into the background on one side and cast a dark shadow on the other. The [background model](src/garment.js) samples all four edges of the photo to estimate how the color changes across the frame. The [image tests](test/garment.test.mjs) cover light fabric, uneven illumination and soft shadows with synthetic inputs. Run `node --test test/garment.test.mjs` to try these cases without the browser.
 
 1. [Estimate the background](src/garment.js) from the edges, accounting for gradual changes in lighting. Isolate the foreground and measure its outline row by row.
 2. [Find the panels](src/top-panels.js) using the silhouette and visible seams. Sample the front and sleeves separately so a contrasting sleeve can keep its own stripes.
